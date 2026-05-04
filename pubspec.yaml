@@ -37,6 +37,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   google_fonts: ^6.0.0  
   quran: ^1.4.1
+  speech_to_text: ^7.3.0
 
 dev_dependencies:
   flutter_test:

@@ -1,23 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:quran/quran.dart' as quran;
+import 'package:quranapp/myapp.dart';
 
 void main() {
   runApp((Myapp()));
-}
-
-class Myapp extends StatefulWidget {
-  const Myapp({super.key});
-
-  @override
-  State<Myapp> createState() => _MyappState();
-}
-
-class _MyappState extends State<Myapp> {
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false, home: SplachScreen());
-  }
 }
 
 class SplachScreen extends StatefulWidget {
@@ -39,6 +26,7 @@ class _MyWidgetState extends State<SplachScreen> {
     });
   }
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
@@ -148,6 +136,8 @@ class SignIn extends StatefulWidget {
 class _SignInState extends State<SignIn> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+
+  @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
@@ -177,126 +167,128 @@ class _SignInState extends State<SignIn> {
             ),
           ),
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Column(
-            children: [
-              Text(
-                'Sign in ',
-                style: GoogleFonts.cinzel(fontSize: 28, color: Colors.white),
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: 40),
-
-              TextField(
-                controller: emailController,
-
-                style: TextStyle(color: Colors.white),
-                decoration: InputDecoration(
-                  hintText: 'Email',
-                  hintStyle: TextStyle(color: Colors.white54),
-                  suffix: Icon(Icons.email, color: Color(0xFF00CFFF)),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.white30),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Color(0xFF00CFFF)),
-                  ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              children: [
+                Text(
+                  'Sign in ',
+                  style: GoogleFonts.cinzel(fontSize: 28, color: Colors.white),
+                  textAlign: TextAlign.center,
                 ),
-              ),
+                SizedBox(height: 40),
 
-              SizedBox(height: 16),
+                TextField(
+                  controller: emailController,
 
-              TextField(
-                controller: passwordController,
-                obscureText: true,
-                style: TextStyle(color: Colors.white),
-                decoration: InputDecoration(
-                  hintText: 'Password',
-                  hintStyle: TextStyle(color: Colors.white54),
-                  suffix: Icon(Icons.lock, color: Color(0xFF00CFFF)),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.white30),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Color(0xFF00CFFF)),
-                  ),
-                ),
-              ),
-              SizedBox(height: 8),
-
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {},
-                  child: Text(
-                    'Forgot password?',
-                    style: TextStyle(color: Colors.white54),
-                  ),
-                ),
-              ),
-
-              SizedBox(height: 16),
-
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => _BottomNavigationBarDetailState(),
+                  style: TextStyle(color: Colors.white),
+                  decoration: InputDecoration(
+                    hintText: 'Email',
+                    hintStyle: TextStyle(color: Colors.white54),
+                    suffix: Icon(Icons.email, color: Color(0xFF00CFFF)),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Colors.white30),
                     ),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  minimumSize: Size(double.infinity, 55),
-                  backgroundColor: Color(0xFF00CFFF),
-                  padding: EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Color(0xFF00CFFF)),
+                    ),
                   ),
                 ),
-                child: Text(
-                  'Sign In',
-                  style: GoogleFonts.cinzel(
-                    fontSize: 16,
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
+
+                SizedBox(height: 16),
+
+                TextField(
+                  controller: passwordController,
+                  obscureText: true,
+                  style: TextStyle(color: Colors.white),
+                  decoration: InputDecoration(
+                    hintText: 'Password',
+                    hintStyle: TextStyle(color: Colors.white54),
+                    suffix: Icon(Icons.lock, color: Color(0xFF00CFFF)),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Colors.white30),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Color(0xFF00CFFF)),
+                    ),
                   ),
                 ),
-              ),
+                SizedBox(height: 8),
 
-              SizedBox(height: 16),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "Don't have an account? ",
-                    style: TextStyle(color: Colors.white54, fontSize: 13),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => SignUp()),
-                      );
-                    },
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () {},
                     child: Text(
-                      'Register',
-                      style: GoogleFonts.cinzel(
-                        fontSize: 13,
-                        color: Color(0xFF00CFFF),
-                        fontWeight: FontWeight.bold,
+                      'Forgot password?',
+                      style: TextStyle(color: Colors.white54),
+                    ),
+                  ),
+                ),
+
+                SizedBox(height: 16),
+
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => _BottomNavigationBarDetailState(),
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: Size(double.infinity, 55),
+                    backgroundColor: Color(0xFF00CFFF),
+                    padding: EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: Text(
+                    'Sign In',
+                    style: GoogleFonts.cinzel(
+                      fontSize: 16,
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+
+                SizedBox(height: 16),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "Don't have an account? ",
+                      style: TextStyle(color: Colors.white54, fontSize: 13),
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => SignUp()),
+                        );
+                      },
+                      child: Text(
+                        'Register',
+                        style: GoogleFonts.cinzel(
+                          fontSize: 13,
+                          color: Color(0xFF00CFFF),
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -348,126 +340,128 @@ class _SignUpState extends State<SignUp> {
             ),
           ),
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Column(
-            children: [
-              Text(
-                'Sign Up ',
-                style: GoogleFonts.cinzel(fontSize: 28, color: Colors.white),
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: 40),
-
-              TextField(
-                controller: emailController,
-
-                style: TextStyle(color: Colors.white),
-                decoration: InputDecoration(
-                  hintText: 'Email',
-                  hintStyle: TextStyle(color: Colors.white54),
-                  suffix: Icon(Icons.email, color: Color(0xFF00CFFF)),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.white30),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Color(0xFF00CFFF)),
-                  ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              children: [
+                Text(
+                  'Sign Up ',
+                  style: GoogleFonts.cinzel(fontSize: 28, color: Colors.white),
+                  textAlign: TextAlign.center,
                 ),
-              ),
+                SizedBox(height: 40),
 
-              SizedBox(height: 16),
+                TextField(
+                  controller: emailController,
 
-              TextField(
-                controller: passwordController,
-                obscureText: true,
-                style: TextStyle(color: Colors.white),
-                decoration: InputDecoration(
-                  hintText: 'Password',
-                  hintStyle: TextStyle(color: Colors.white54),
-                  suffix: Icon(Icons.lock, color: Color(0xFF00CFFF)),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.white30),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Color(0xFF00CFFF)),
-                  ),
-                ),
-              ),
-              SizedBox(height: 8),
-              TextField(
-                controller: passwordController,
-                obscureText: true,
-                style: TextStyle(color: Colors.white),
-                decoration: InputDecoration(
-                  hintText: 'Confirm Password',
-                  hintStyle: TextStyle(color: Colors.white54),
-                  suffix: Icon(Icons.lock, color: Color(0xFF00CFFF)),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.white30),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Color(0xFF00CFFF)),
-                  ),
-                ),
-              ),
-
-              SizedBox(height: 16),
-
-              ElevatedButton(
-                onPressed: () {},
-                style: ElevatedButton.styleFrom(
-                  minimumSize: Size(double.infinity, 55),
-                  backgroundColor: Color(0xFF00CFFF),
-                  padding: EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                child: Text(
-                  'Sign Up',
-                  style: GoogleFonts.cinzel(
-                    fontSize: 16,
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-
-              SizedBox(height: 16),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "Already have an Account? ",
-                    style: TextStyle(color: Colors.white54, fontSize: 13),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => SignIn()),
-                      );
-                    },
-                    child: Text(
-                      'Sign In',
-                      style: GoogleFonts.cinzel(
-                        fontSize: 13,
-                        color: Color(0xFF00CFFF),
-                        fontWeight: FontWeight.bold,
-                      ),
+                  style: TextStyle(color: Colors.white),
+                  decoration: InputDecoration(
+                    hintText: 'Email',
+                    hintStyle: TextStyle(color: Colors.white54),
+                    suffix: Icon(Icons.email, color: Color(0xFF00CFFF)),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Colors.white30),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Color(0xFF00CFFF)),
                     ),
                   ),
-                ],
-              ),
-            ],
+                ),
+
+                SizedBox(height: 16),
+
+                TextField(
+                  controller: passwordController,
+                  obscureText: true,
+                  style: TextStyle(color: Colors.white),
+                  decoration: InputDecoration(
+                    hintText: 'Password',
+                    hintStyle: TextStyle(color: Colors.white54),
+                    suffix: Icon(Icons.lock, color: Color(0xFF00CFFF)),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Colors.white30),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Color(0xFF00CFFF)),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 8),
+                TextField(
+                  controller: passwordController,
+                  obscureText: true,
+                  style: TextStyle(color: Colors.white),
+                  decoration: InputDecoration(
+                    hintText: 'Confirm Password',
+                    hintStyle: TextStyle(color: Colors.white54),
+                    suffix: Icon(Icons.lock, color: Color(0xFF00CFFF)),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Colors.white30),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Color(0xFF00CFFF)),
+                    ),
+                  ),
+                ),
+
+                SizedBox(height: 16),
+
+                ElevatedButton(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: Size(double.infinity, 55),
+                    backgroundColor: Color(0xFF00CFFF),
+                    padding: EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: Text(
+                    'Sign Up',
+                    style: GoogleFonts.cinzel(
+                      fontSize: 16,
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+
+                SizedBox(height: 16),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "Already have an Account? ",
+                      style: TextStyle(color: Colors.white54, fontSize: 13),
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => SignIn()),
+                        );
+                      },
+                      child: Text(
+                        'Sign In',
+                        style: GoogleFonts.cinzel(
+                          fontSize: 13,
+                          color: Color(0xFF00CFFF),
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -570,7 +564,7 @@ class _HomePageState extends State<HomePage> {
         actions: [
           IconButton(onPressed: () {}, icon: Icon(Icons.search)),
 
-          IconButton(onPressed: () {}, icon: Icon(Icons.notification_add)),//
+          IconButton(onPressed: () {}, icon: Icon(Icons.notification_add)), //
         ],
       ),
       body: Stack(
@@ -836,142 +830,144 @@ class SurahPage extends StatelessWidget {
     return Scaffold(
       extendBody: true,
       extendBodyBehindAppBar: true,
-appBar: AppBar(backgroundColor: Colors.transparent,elevation: 0,),
+      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
             image: AssetImage('assets/splach.jpg'),
             fit: BoxFit.fill,
             colorFilter: ColorFilter.mode(
-              Colors.black.withOpacity(0.6),
+              Colors.black.withOpacity(0.7),
               BlendMode.darken,
             ),
           ),
         ),
 
-        child: Column(
-          children: [
-            Container(
-              width: double.infinity,
-              margin: EdgeInsets.all(16),
-              padding: EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-              decoration: BoxDecoration(
-                color: Colors.white.withAlpha(15),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Color(0xFF00CFFF).withAlpha(60)),
+        child: SafeArea(
+          child: Column(
+            children: [
+              Container(
+                width: double.infinity,
+                margin: EdgeInsets.all(16),
+                padding: EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+                decoration: BoxDecoration(
+                  color: Colors.white.withAlpha(15),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: Color(0xFF00CFFF).withAlpha(60)),
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      quran.getSurahNameArabic(surahNumber),
+                      style: GoogleFonts.amiri(
+                        fontSize: 28,
+                        color: Colors.white,
+                      ),
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      '${quran.getVerseCount(surahNumber)} Verses',
+                      style: TextStyle(color: Colors.white54, fontSize: 12),
+                    ),
+                    SizedBox(height: 12),
+                    Divider(color: Colors.white24),
+                    SizedBox(height: 12),
+
+                    Text(
+                      quran.basmala,
+                      style: GoogleFonts.amiriQuran(
+                        fontSize: 20,
+                        color: Color(0xFF00CFFF),
+                        height: 2.0,
+                      ),
+                      textAlign: TextAlign.center,
+                      textDirection: TextDirection.rtl,
+                    ),
+                  ],
+                ),
               ),
-              child: Column(
-                children: [
-                  Text(
-                    quran.getSurahNameArabic(surahNumber),
-                    style: GoogleFonts.amiri(
-                      fontSize: 28,
-                      color: Colors.white,
-                    ),
-                  ),
-                  SizedBox(height: 8),
-                  Text(
-                    '${quran.getVerseCount(surahNumber)} Verses',
-                    style: TextStyle(color: Colors.white54, fontSize: 12),
-                  ),
-                  SizedBox(height: 12),
-                  Divider(color: Colors.white24),
-                  SizedBox(height: 12),
 
-                  Text(
-                    quran.basmala,
-                    style: GoogleFonts.amiriQuran(
-                      fontSize: 20,
-                      color: Color(0xFF00CFFF),
-                      height: 2.0,
-                    ),
-                    textAlign: TextAlign.center,
-                    textDirection: TextDirection.rtl,
-                  ),
-                ],
-              ),
-            ),
+              Expanded(
+                child: ListView.builder(
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  itemCount: quran.getVerseCount(surahNumber),
+                  itemBuilder: (context, index) {
+                    int verseNumber = index + 1;
 
-            Expanded(
-              child: ListView.builder(
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                itemCount: quran.getVerseCount(surahNumber),
-                itemBuilder: (context, index) {
-                  int verseNumber = index + 1;
+                    return Container(
+                      margin: EdgeInsets.only(bottom: 12),
+                      padding: EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withAlpha(15),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: Colors.white.withAlpha(20)),
+                      ),
 
-                  return Container(
-                    margin: EdgeInsets.only(bottom: 12),
-                    padding: EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withAlpha(15),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: Colors.white.withAlpha(20)),
-                    ),
-
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Color(0xFF00CFFF).withAlpha(40),
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(
-                              color: Color(0xFF00CFFF),
-                              width: 0.5,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Color(0xFF00CFFF).withAlpha(40),
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(
+                                color: Color(0xFF00CFFF),
+                                width: 0.5,
+                              ),
+                            ),
+                            child: Text(
+                              '﴾ $verseNumber ﴿',
+                              style: TextStyle(
+                                color: Color(0xFF00CFFF),
+                                fontSize: 12,
+                              ),
                             ),
                           ),
-                          child: Text(
-                            '﴾ $verseNumber ﴿',
+
+                          SizedBox(height: 12),
+
+                          Text(
+                            quran.getVerse(
+                              surahNumber,
+                              verseNumber,
+                              verseEndSymbol: true,
+                            ),
+                            style: GoogleFonts.amiriQuran(
+                              fontSize: 24,
+                              color: Colors.white,
+                              height: 2.0,
+                            ),
+                            textAlign: TextAlign.right,
+                            textDirection: TextDirection.rtl,
+                          ),
+
+                          SizedBox(height: 12),
+                          Divider(color: Colors.white24),
+                          SizedBox(height: 8),
+
+                          Text(
+                            quran.getVerseTranslation(surahNumber, verseNumber),
                             style: TextStyle(
-                              color: Color(0xFF00CFFF),
-                              fontSize: 12,
+                              color: Colors.white60,
+                              fontSize: 13,
+                              fontStyle: FontStyle.italic,
+                              height: 1.6,
                             ),
+                            textAlign: TextAlign.left,
+                            textDirection: TextDirection.ltr,
                           ),
-                        ),
-
-                        SizedBox(height: 12),
-
-                        Text(
-                          quran.getVerse(
-                            surahNumber,
-                            verseNumber,
-                            verseEndSymbol: true,
-                          ),
-                          style: GoogleFonts.amiriQuran(
-                            fontSize: 24,
-                            color: Colors.white,
-                            height: 2.0,
-                          ),
-                          textAlign: TextAlign.right,
-                          textDirection: TextDirection.rtl,
-                        ),
-
-                        SizedBox(height: 12),
-                        Divider(color: Colors.white24),
-                        SizedBox(height: 8),
-
-                        Text(
-                          quran.getVerseTranslation(surahNumber, verseNumber),
-                          style: TextStyle(
-                            color: Colors.white60,
-                            fontSize: 13,
-                            fontStyle: FontStyle.italic,
-                            height: 1.6,
-                          ),
-                          textAlign: TextAlign.left,
-                          textDirection: TextDirection.ltr,
-                        ),
-                      ],
-                    ),
-                  );
-                },
+                        ],
+                      ),
+                    );
+                  },
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
