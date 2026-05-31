@@ -27,7 +27,7 @@ class _NotesPageState extends State<NotesPage> {
         actions: [
           IconButton(onPressed: () {}, icon: Icon(Icons.search)),
 
-          IconButton(onPressed: () {}, icon: Icon(Icons.notification_add)),
+         // IconButton(onPressed: () {}, icon: Icon(Icons.notification_add)),
         ],
       ),
       body: Scaffold(),

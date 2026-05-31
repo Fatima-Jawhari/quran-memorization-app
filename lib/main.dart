@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'package:quranapp/Signin.dart';
 import 'package:quranapp/myapp.dart';
+import 'package:quranapp/onBoarding.dart';
 
 void main() {
   runApp((Myapp()));
@@ -22,7 +23,7 @@ class _MyWidgetState extends State<SplachScreen> {
     Future.delayed(const Duration(seconds: 2), () {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const SignIn()),
+        MaterialPageRoute(builder: (context) => const OnBoardingPage()),
       );
     });
   }
@@ -125,11 +126,7 @@ class _MyWidgetState extends State<SplachScreen> {
   }
 }
 
-//sign in page
 
-
-
-//sign up page,wma tnse tzide el google bs taarfe
 
 
 

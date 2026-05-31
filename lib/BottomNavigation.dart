@@ -31,7 +31,7 @@ class __BottomNavigationBarDetailStateState
 
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-          BottomNavigationBarItem(icon: Icon(Icons.quiz), label: "Test"),
+         // BottomNavigationBarItem(icon: Icon(Icons.quiz), label: "Test"),
 
           BottomNavigationBarItem(icon: Icon(Icons.mic), label: "Recite"),
           BottomNavigationBarItem(icon: Icon(Icons.note_add), label: "Notes"),

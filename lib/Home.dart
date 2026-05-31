@@ -1,11 +1,11 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart';
 import 'package:quran/quran.dart' as quran;
 import 'package:quranapp/AboutPage.dart';
 import 'package:quranapp/Profile.dart';
+import 'package:quranapp/SettingsPage.dart';
 import 'package:quranapp/Signin.dart';
 import 'package:quranapp/SurahDetails.dart';
 import 'package:quranapp/main.dart';
@@ -130,7 +130,7 @@ setState(() {
         actions: [
           IconButton(onPressed: () {}, icon: Icon(Icons.search)),
 
-          IconButton(onPressed: () {}, icon: Icon(Icons.notification_add)), //
+          
         ],
       ),
       body: Stack(
