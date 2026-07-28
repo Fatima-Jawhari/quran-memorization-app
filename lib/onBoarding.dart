@@ -10,20 +10,20 @@ class OnBoardingPage extends StatefulWidget {
 }
 
 class _OnBoardingPageState extends State<OnBoardingPage> {
-  PageController _pageController = PageController();
+  int currentIndex = 0;
+  final PageController _pageController = PageController();
  
-  List titles = [
-    'Read Quran Peacefully \n Every Day',
-    'Track Your \n Daily Progress',
-    'Memorize With \n Ease',
-  ];
+List titles = [
+  'Read & Understand \n The Quran',
+  'Discuss With AI \n About Islam',
+  'Test Your \n Memorization',
+];
 
-  List subtitles = [
-    'Enjoy a peaceful reading experience with clear \n Arabic text',
-    'Set goals and track your Quran journey every day',
-    'Smart tools to help you memorize and review Hifez',
-  ];
-
+List subtitles = [
+  'Read the full Quran in Arabic with Tafsir Al-Tabari\nand English translation in a beautiful dark interface',
+  'Ask anything about the Quran and get instant\nanswers from your personal Islamic AI assistant',
+  'Challenge yourself with random ayahs —\nguess what comes before or after and earn stars',
+];
   List images = [
     'assets/splach.jpg',
     'assets/splach.jpg',
@@ -33,9 +33,21 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: PageView(
-           controller: _pageController,
+    body: SafeArea(
+  child: Stack(
+    children: [
+      
+
+
+
+  PageView(
+          
+  controller: _pageController,
+  onPageChanged: (index) {
+    setState(() {
+      currentIndex = index;
+    });
+  },
           children: List.generate(3, (index) =>
             Container(
               decoration: BoxDecoration(
@@ -59,6 +71,20 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
               ),
               child: Stack(
                 children: [
+
+
+
+
+
+
+
+
+
+
+
+
+
+                  
                   Positioned(
                     top: 30,
                     left: 20,
@@ -76,7 +102,10 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                     top: 30,
                     right: 20,
                     child: GestureDetector(
-                      onTap: () {},
+                      onTap: () {
+
+                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => SignIn()));
+                      },
                       child: Text(
                         'Skip',
                         style: GoogleFonts.poppins(
@@ -153,8 +182,57 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
               ),
             ),
           ),
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ),
+Positioned(
+  bottom: 76,
+  left: 0,
+  right: 0,
+  child: Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: List.generate(3, (i) {
+      return AnimatedContainer(
+        duration: Duration(milliseconds: 300),
+        margin: EdgeInsets.symmetric(horizontal: 4),
+        width: currentIndex == i ? 12 : 8,
+        height: currentIndex == i ? 12 : 8,
+        decoration: BoxDecoration(
+          color: currentIndex == i
+              ? Color(0xFF00CFFF)
+              : Colors.white38,
+          shape: BoxShape.circle,
         ),
+      );
+    }),
+  ),
+)
+,
+    ],
       ),
+      
+    ),
+    
     );
+    
   }
 }
+
+
+
+
+
+
+

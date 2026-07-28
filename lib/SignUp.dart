@@ -1,7 +1,12 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:quranapp/BottomNavigation.dart';
+import 'package:quranapp/Home.dart';
 import 'package:quranapp/Signin.dart';
+import 'package:quranapp/app_settings.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SignUp extends StatefulWidget {
   const SignUp({super.key});
@@ -11,10 +16,14 @@ class SignUp extends StatefulWidget {
 }
 
 class _SignUpState extends State<SignUp> {
+
+  // final settings = AppSettings();
+  final TextEditingController nameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController ConfirmpasswordController =
       TextEditingController();
+  @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
@@ -51,18 +60,67 @@ class _SignUpState extends State<SignUp> {
             child: Column(
               children: [
                 Text(
-                  'Sign Up ',
+                  'sign_up'.tr(),
                   style: GoogleFonts.cinzel(fontSize: 28, color: Colors.white),
                   textAlign: TextAlign.center,
                 ),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 SizedBox(height: 40),
+
+
+
+
+
+
+
+
+
+
+
+
+
+                TextField(
+  controller: nameController,
+  style: TextStyle(color: Colors.white),
+  decoration: InputDecoration(
+    hintText: 'full_name'.tr(),
+    hintStyle: TextStyle(color: Colors.white54),
+    suffix: Icon(Icons.person, color: Color(0xFF00CFFF)),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: Colors.white30),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: Color(0xFF00CFFF)),
+    ),
+  ),
+),
+SizedBox(height: 16),
 
                 TextField(
                   controller: emailController,
 
                   style: TextStyle(color: Colors.white),
                   decoration: InputDecoration(
-                    hintText: 'Email',
+                    hintText: 'email'.tr(),
                     hintStyle: TextStyle(color: Colors.white54),
                     suffix: Icon(Icons.email, color: Color(0xFF00CFFF)),
                     enabledBorder: OutlineInputBorder(
@@ -76,6 +134,18 @@ class _SignUpState extends State<SignUp> {
                   ),
                 ),
 
+
+
+
+
+
+
+
+
+
+
+                
+
                 SizedBox(height: 16),
 
                 TextField(
@@ -83,7 +153,7 @@ class _SignUpState extends State<SignUp> {
                   obscureText: true,
                   style: TextStyle(color: Colors.white),
                   decoration: InputDecoration(
-                    hintText: 'Password',
+                    hintText: "password".tr(),
                     hintStyle: TextStyle(color: Colors.white54),
                     suffix: Icon(Icons.lock, color: Color(0xFF00CFFF)),
                     enabledBorder: OutlineInputBorder(
@@ -98,11 +168,12 @@ class _SignUpState extends State<SignUp> {
                 ),
                 SizedBox(height: 8),
                 TextField(
+
                   controller: passwordController,
                   obscureText: true,
                   style: TextStyle(color: Colors.white),
                   decoration: InputDecoration(
-                    hintText: 'Confirm Password',
+                    hintText: "confirm_password".tr(),
                     hintStyle: TextStyle(color: Colors.white54),
                     suffix: Icon(Icons.lock, color: Color(0xFF00CFFF)),
                     enabledBorder: OutlineInputBorder(
@@ -118,25 +189,52 @@ class _SignUpState extends State<SignUp> {
 
                 SizedBox(height: 16),
 
-                ElevatedButton(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    minimumSize: Size(double.infinity, 55),
-                    backgroundColor: Color(0xFF00CFFF),
-                    padding: EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: Text(
-                    'Sign Up',
-                    style: GoogleFonts.cinzel(
-                      fontSize: 16,
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
+ ElevatedButton(
+onPressed: () async {
+  try {
+    final response = await Supabase.instance.client.auth.signUp(
+      email: emailController.text.trim(),
+      password: passwordController.text.trim(),
+    );
+
+    final user = response.user;
+    if (user != null) {
+      
+      await Supabase.instance.client.from('profiles').insert({
+        'id': user.id,
+        'name': nameController.text.trim(), 
+        'email': emailController.text.trim(),
+      });
+    }
+
+    if (!mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => BottomNavigationBarDetailState()),
+    );
+  } on AuthException catch (e) {
+    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+  }
+},
+  
+
+  style: ElevatedButton.styleFrom(
+    minimumSize: Size(double.infinity, 55),
+    backgroundColor: Color(0xFF00CFFF),
+    padding: EdgeInsets.symmetric(vertical: 14),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(12),
+    ),
+  ),
+  child: Text(
+    'sign_up'.tr(),
+    style: GoogleFonts.cinzel(
+      fontSize: 16,
+      color: Colors.white,
+      fontWeight: FontWeight.bold,
+    ),
+  ),
+),
 
                 SizedBox(height: 16),
 
@@ -144,7 +242,7 @@ class _SignUpState extends State<SignUp> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      "Already have an Account? ",
+                      "already_have_account".tr(),
                       style: TextStyle(color: Colors.white54, fontSize: 13),
                     ),
                     GestureDetector(
@@ -155,7 +253,7 @@ class _SignUpState extends State<SignUp> {
                         );
                       },
                       child: Text(
-                        'Sign In',
+                        'sign_in'.tr(),
                         style: GoogleFonts.cinzel(
                           fontSize: 13,
                           color: Color(0xFF00CFFF),

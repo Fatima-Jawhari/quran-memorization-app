@@ -1,15 +1,37 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:quran/quran.dart' as quran;
+import 'package:quranapp/app_settings.dart';
 
-class SurahPage extends StatelessWidget {
+class SurahPage extends StatefulWidget {
   final int surahNumber;
   const SurahPage({super.key, required this.surahNumber});
 
   @override
+  State<SurahPage> createState() => _SurahPageState();
+}
+
+class _SurahPageState extends State<SurahPage> {
+  final settings = AppSettings();
+
+  @override
+  void initState() {
+    super.initState();
+    settings.addListener(_onSettingsChanged);
+  }
+
+  @override
+  void dispose() {
+    settings.removeListener(_onSettingsChanged);
+    super.dispose();
+  }
+
+  void _onSettingsChanged() => setState(() {});
+
+  @override
   Widget build(BuildContext context) {
+    final surahNumber = widget.surahNumber;
+
     return Scaffold(
       extendBody: true,
       extendBodyBehindAppBar: true,
@@ -25,7 +47,6 @@ class SurahPage extends StatelessWidget {
             ),
           ),
         ),
-
         child: SafeArea(
           child: Column(
             children: [
@@ -47,15 +68,24 @@ class SurahPage extends StatelessWidget {
                         color: Colors.white,
                       ),
                     ),
+                    SizedBox(height: 4),
+                    if (!settings.isArabic)
+                      Text(
+                        quran.getSurahNameEnglish(surahNumber),
+                        style: GoogleFonts.cinzel(
+                          color: Color(0xFF00CFFF),
+                          fontSize: 13,
+                          letterSpacing: 1.5,
+                        ),
+                      ),
                     SizedBox(height: 8),
                     Text(
-                      '${quran.getVerseCount(surahNumber)} Verses',
+                      '${quran.getVerseCount(surahNumber)} ${settings.isArabic ? 'آية' : 'Verses'}',
                       style: TextStyle(color: Colors.white54, fontSize: 12),
                     ),
                     SizedBox(height: 12),
                     Divider(color: Colors.white24),
                     SizedBox(height: 12),
-
                     Text(
                       quran.basmala,
                       style: GoogleFonts.scheherazadeNew(
@@ -85,7 +115,6 @@ class SurahPage extends StatelessWidget {
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: Colors.white.withAlpha(20)),
                       ),
-
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
@@ -103,7 +132,6 @@ class SurahPage extends StatelessWidget {
                               ),
                             ),
                             child: Text(
-                              
                               '﴾ $verseNumber ﴿',
                               style: TextStyle(
                                 color: Color(0xFF00CFFF),
@@ -118,10 +146,10 @@ class SurahPage extends StatelessWidget {
                             quran.getVerse(
                               surahNumber,
                               verseNumber,
-                              verseEndSymbol: false,//hydi ll ayat 
+                              verseEndSymbol: false,
                             ),
                             style: GoogleFonts.scheherazadeNew(
-                              fontSize: 24,
+                              fontSize: settings.fontSize, // ← dynamic
                               color: Colors.white,
                               height: 2.0,
                             ),
@@ -129,21 +157,22 @@ class SurahPage extends StatelessWidget {
                             textDirection: TextDirection.rtl,
                           ),
 
-                          SizedBox(height: 12),
-                          Divider(color: Colors.white24),
-                          SizedBox(height: 8),
-
-                          Text(
-                            quran.getVerseTranslation(surahNumber, verseNumber),
-                            style: TextStyle(
-                              color: Colors.white60,
-                              fontSize: 13,
-                              fontStyle: FontStyle.normal,
-                              height: 1.6,
+                          if (!settings.isArabic) ...[
+                            SizedBox(height: 12),
+                            Divider(color: Colors.white24),
+                            SizedBox(height: 8),
+                            Text(
+                              quran.getVerseTranslation(surahNumber, verseNumber),
+                              style: TextStyle(
+                                color: Colors.white60,
+                                fontSize: 13,
+                                fontStyle: FontStyle.normal,
+                                height: 1.6,
+                              ),
+                              textAlign: TextAlign.left,
+                              textDirection: TextDirection.ltr,
                             ),
-                            textAlign: TextAlign.left,
-                            textDirection: TextDirection.ltr,
-                          ),
+                          ],
                         ],
                       ),
                     );
