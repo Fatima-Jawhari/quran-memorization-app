@@ -21,13 +21,10 @@ class _SignUpState extends State<SignUp> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final TextEditingController ConfirmpasswordController =
-      TextEditingController();
   @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
-    ConfirmpasswordController.dispose();
     super.dispose();
   }
 
@@ -165,29 +162,7 @@ SizedBox(height: 16),
                       borderSide: BorderSide(color: Color(0xFF00CFFF)),
                     ),
                   ),
-                ),
-                SizedBox(height: 8),
-                TextField(
-
-                  controller: passwordController,
-                  obscureText: true,
-                  style: TextStyle(color: Colors.white),
-                  decoration: InputDecoration(
-                    hintText: "confirm_password".tr(),
-                    hintStyle: TextStyle(color: Colors.white54),
-                    suffix: Icon(Icons.lock, color: Color(0xFF00CFFF)),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: Colors.white30),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: Color(0xFF00CFFF)),
-                    ),
-                  ),
-                ),
-
-                SizedBox(height: 16),
+                ),                SizedBox(height: 16),
 
  ElevatedButton(
 onPressed: () async {

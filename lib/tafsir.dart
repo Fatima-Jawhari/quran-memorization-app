@@ -6,6 +6,7 @@ import 'package:quranapp/app_settings.dart';
 
 import 'package:quranapp/taf.dart';
 
+//apk - aab
 class TafsirHomePage extends StatefulWidget {
   const TafsirHomePage({super.key});
 
@@ -14,7 +15,7 @@ class TafsirHomePage extends StatefulWidget {
 }
 
 class _TafsirHomePageState extends State<TafsirHomePage> {
-   final settings = AppSettings();
+  final settings = AppSettings();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,7 +27,6 @@ class _TafsirHomePageState extends State<TafsirHomePage> {
             fontSize: 22,
             fontWeight: FontWeight.bold,
             color: Color(0xFF00CFFF),
-           
           ),
         ),
       ),
@@ -76,8 +76,10 @@ class _TafsirHomePageState extends State<TafsirHomePage> {
                   ),
                 ),
                 child: ListTile(
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -96,7 +98,7 @@ class _TafsirHomePageState extends State<TafsirHomePage> {
                         style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
-                           fontSize: settings.fontSize, 
+                          fontSize: settings.fontSize,
                         ),
                       ),
                     ),
@@ -106,7 +108,7 @@ class _TafsirHomePageState extends State<TafsirHomePage> {
                     style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
-                       fontSize: settings.fontSize, 
+                      fontSize: settings.fontSize,
                     ),
                   ),
                   subtitle: Text(
@@ -117,7 +119,7 @@ class _TafsirHomePageState extends State<TafsirHomePage> {
                     quran.getSurahNameArabic(surahNumber),
                     style: GoogleFonts.amiri(
                       color: Color.fromARGB(255, 242, 243, 243),
-                      fontSize: settings.fontSize, 
+                      fontSize: settings.fontSize,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

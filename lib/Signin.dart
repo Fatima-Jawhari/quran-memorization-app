@@ -111,8 +111,9 @@ void _showForgotPasswordDialog(BuildContext context) {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Container(
+      body: Container(
+          height: double.infinity,
+          width: double.infinity,
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
@@ -125,7 +126,7 @@ void _showForgotPasswordDialog(BuildContext context) {
             ),
             image: DecorationImage(
               image: AssetImage('assets/splach.jpg'),
-              fit: BoxFit.fill,
+              fit: BoxFit.cover,
               colorFilter: ColorFilter.mode(
                 Colors.black.withOpacity(0.8),
                 BlendMode.darken,
@@ -133,7 +134,7 @@ void _showForgotPasswordDialog(BuildContext context) {
             ),
           ),
           child: SafeArea(
-            child: Padding(
+            child: SingleChildScrollView(
               padding: const EdgeInsets.all(8.0),
               child: Column(
                 children: [
@@ -341,7 +342,6 @@ void _showForgotPasswordDialog(BuildContext context) {
             ),
           ),
         ),
-      ),
     );
   }
 }

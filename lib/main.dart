@@ -1,61 +1,54 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:quranapp/BottomNavigation.dart';
-import 'package:quranapp/Home.dart';
-import 'package:quranapp/Signin.dart';
 import 'package:quranapp/app_settings.dart';
-
-import 'package:quranapp/myapp.dart';
 import 'package:quranapp/onBoarding.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tafsir_library/tafsir_library.dart';
+
 void main() async {
-  
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: ".env");
   await EasyLocalization.ensureInitialized();
   await AppSettings().load();
   await TafsirLibrary.initialize();
   await Supabase.initialize(
-    url: "https://quvwymggdethwaiejfap.supabase.co",
-    anonKey: "sb_publishable_DktuSFw68Ach2-qDeNS-FA_U3Vu-HMO",
+    url: dotenv.env['SUPABASE_URL']!,
+    anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
   );
-runApp(
-  EasyLocalization(
-    supportedLocales: const [
-      Locale('en'),
-      Locale('ar'),
-    ],
-    path: 'assets/translations',
-    fallbackLocale: const Locale('en'),
-    child: ListenableBuilder(
-      listenable: AppSettings(),
-      builder: (context, _) {
-        final fontSize = AppSettings().fontSize;
+  runApp(
+    EasyLocalization(
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      path: 'assets/translations',
+      fallbackLocale: const Locale('en'),
+      child: ListenableBuilder(
+        listenable: AppSettings(),
+        builder: (context, _) {
+          final fontSize = AppSettings().fontSize;
 
-        return MaterialApp(
-          debugShowCheckedModeBanner: false,
+          return MaterialApp(
+            debugShowCheckedModeBanner: false,
+            locale: context.locale,
+            supportedLocales: context.supportedLocales,
+            localizationsDelegates: context.localizationDelegates,
 
-          locale: context.locale,
-          supportedLocales: context.supportedLocales,
-          localizationsDelegates: context.localizationDelegates,
-
-          theme: ThemeData(
-            textTheme: TextTheme(
-              bodyMedium: TextStyle(fontSize: fontSize),
-              bodySmall: TextStyle(fontSize: fontSize - 2),
-              bodyLarge: TextStyle(fontSize: fontSize + 2),
+            theme: ThemeData(
+              textTheme: TextTheme(
+                bodyMedium: TextStyle(fontSize: fontSize),
+                bodySmall: TextStyle(fontSize: fontSize - 2),
+                bodyLarge: TextStyle(fontSize: fontSize + 2),
+              ),
             ),
-          ),
 
-          home: const SplachScreen(),
-        );
-      },
+            home: const SplachScreen(),
+          );
+        },
+      ),
     ),
-  ),
-);
+  );
 }
-
 
 class SplachScreen extends StatefulWidget {
   const SplachScreen({super.key});
@@ -80,7 +73,6 @@ class _MyWidgetState extends State<SplachScreen> {
         ),
       );
     });
-  
   }
 
   @override
@@ -181,21 +173,6 @@ class _MyWidgetState extends State<SplachScreen> {
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 class TestPage extends StatefulWidget {
   const TestPage({super.key});
 
@@ -231,4 +208,3 @@ class _TestPageState extends State<TestPage> {
 }
 
 //List pages = [HomePage(), TestPage(), RecitePage(), NotesPage()];
-
